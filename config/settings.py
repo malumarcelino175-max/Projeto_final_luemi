@@ -20,7 +20,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-@7v5rl6^ldmxv988!(0i%s(lawj2r7!70kzo%)w6cj!1bu1xr*'
+SECRET_KEY = "django-insecure-troque-esta-chave-em-producao"
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -125,12 +125,8 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
-}
-
 WHATSAPP_NUMBER = "5511999999999"
 DELIVERY_FEE_PER_KM = 3.5
 FREE_DELIVERY_KM = 50
+
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"

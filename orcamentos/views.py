@@ -41,7 +41,7 @@ def home(request):
 
 def servicos(request):
     admin = is_admin(request)
-    produtos = Produto.objects.all()
+    produtos = Produto.objects.all() if admin else Produto.objects.filter(ativo=True)
     carrinho = services.get_carrinho(request)
     lista = [{"p": p, "qtd": carrinho.get(p.slug, 0)} for p in produtos]
     return render(request, "orcamentos/servicos.html", {"lista": lista, "is_admin": admin})
@@ -56,7 +56,7 @@ def servico_criar(request):
             messages.success(request, f"Serviço “{produto.nome}” cadastrado com sucesso.")
             return redirect("servicos")
         messages.error(request, "Corrija os campos destacados.")
-    return render(request, "orcamentos/servico_form.html", {"form": form, "titulo": "Adicionar serviço"})
+    return render(request, "orcamentos/servicos_form.html", {"form": form, "titulo": "Adicionar serviço"})
 
 
 @painel_required
@@ -75,7 +75,7 @@ def servico_editar(request, pk):
         messages.error(request, "Corrija os campos destacados.")
     return render(
         request,
-        "orcamentos/servico_form.html",
+        "orcamentos/servicos_form.html",
         {"form": form, "titulo": f"Editar {produto.nome}", "produto": produto},
     )
 
@@ -89,7 +89,7 @@ def servico_excluir(request, pk):
         produto.delete()
         messages.success(request, f"Serviço “{nome}” excluído.")
         return redirect("servicos")
-    return render(request, "orcamentos/servico_confirmar_exclusao.html", {"produto": produto})
+    return render(request, "orcamentos/servicos_confirmar_exclusao.html", {"produto": produto})
 
 
 def atualizar_carrinho(request):
