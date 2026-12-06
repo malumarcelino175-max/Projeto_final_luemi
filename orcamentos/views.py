@@ -41,11 +41,10 @@ def home(request):
 
 def servicos(request):
     admin = is_admin(request)
-    produtos = Produto.objects.all()
+    produtos = Produto.objects.all() if admin else Produto.objects.filter(ativo=True)
     carrinho = services.get_carrinho(request)
     lista = [{"p": p, "qtd": carrinho.get(p.slug, 0)} for p in produtos]
     return render(request, "orcamentos/servicos.html", {"lista": lista, "is_admin": admin})
-
 
 @painel_required
 def servico_criar(request):
