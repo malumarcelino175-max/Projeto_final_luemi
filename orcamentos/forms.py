@@ -1,5 +1,4 @@
 from pathlib import Path
-
 from django import forms
 from django.conf import settings
 from django.utils.text import slugify
